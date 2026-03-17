@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olcha - Elektronika Internet Do'koni</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="contact-info">
+                        <span><i class="fas fa-phone"></i> +998 71 123 45 67</span>
+                        <span><i class="fas fa-envelope"></i> info@olcha.uz</span>
+                    </div>
+                    <div class="top-links">
+                        <a href="#"><i class="fas fa-user"></i> Kirish</a>
+                        <a href="#"><i class="fas fa-user-plus"></i> Ro'yxatdan o'tish</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <h1><i class="fas fa-shopping-bag"></i> OLCHA</h1>
+                    </div>
+
+                    <div class="search-bar">
+                        <input type="text" placeholder="Mahsulotlarni qidirish..." id="searchInput">
+                        <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+                    </div>
+
+                    <div class="header-actions">
+                        <div class="wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="count">0</span>
+                        </div>
+                        <div class="cart-icon" onclick="toggleCart()">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="count" id="cartCount">0</span>
+                            <span class="text">Savatcha</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="container">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Bosh sahifa</a></li>
+                    <li><a href="#products"><i class="fas fa-mobile-alt"></i> Telefonlar</a></li>
+                    <li><a href="#laptops"><i class="fas fa-laptop"></i> Noutbuklar</a></li>
+                    <li><a href="#appliances"><i class="fas fa-tv"></i> Maishiy texnika</a></li>
+                    <li><a href="#accessories"><i class="fas fa-headphones"></i> Aksessuarlar</a></li>
+                    <li><a href="#deals"><i class="fas fa-percent"></i> Chegirmalar</a></li>
+                    <li><a href="#contact"><i class="fas fa-phone"></i> Aloqa</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider">
+        <div class="slider-container">
+            <div class="slide active" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="container">
+                    <div class="slide-content">
+                        <h2>Yangi Samsung Galaxy S24 Ultra</h2>
+                        <p>Sun'iy intellekt bilan jihozlangan eng kuchli telefon</p>
+                        <div class="price">11 929 973 so'm</div>
+                        <button class="btn-primary" onclick="scrollToProducts()">
+                            <i class="fas fa-shopping-cart"></i> Sotib olish
+                        </button>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600"
+                            alt="Samsung S24 Ultra">
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                <div class="container">
+                    <div class="slide-content">
+                        <h2>iPhone 15 Pro Max</h2>
+                        <p>Titanium dizayn. A17 Pro chip. Yangi kamera.</p>
+                        <div class="price">16 361 577 so'm</div>
+                        <button class="btn-primary">
+                            <i class="fas fa-shopping-cart"></i> Sotib olish
+                        </button>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600"
+                            alt="iPhone 15 Pro Max">
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                <div class="container">
+                    <div class="slide-content">
+                        <h2>Redmi Note 13 Pro</h2>
+                        <p>200 MP kamera. 120Hz AMOLED displey.</p>
+                        <div class="price">2 990 648 so'm</div>
+                        <button class="btn-primary">
+                            <i class="fas fa-shopping-cart"></i> Sotib olish
+                        </button>
+                    </div>
+                    <div class="slide-image">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600"
+                            alt="Redmi Note 13 Pro">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="slider-btn prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+        <div class="slider-dots"></div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="feature-box">
+                <i class="fas fa-truck"></i>
+                <h3>Bepul yetkazib berish</h3>
+                <p>500 000 so'mdan yuqori buyurtmalar uchun</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Kafolat</h3>
+                <p>Barcha mahsulotlarga rasmiy kafolat</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-undo"></i>
+                <h3>14 kun ichida qaytarish</h3>
+                <p>Mahsulot yoqmasa qaytarib berish</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Qo'llab-quvvatlash</h3>
+                <p>Doimiy yordam va maslahat</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Kategoriyalar</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" alt="Telefonlar">
+                    <h3>Smartfonlar</h3>
+                    <span>150+ mahsulot</span>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300" alt="Noutbuklar">
+                    <h3>Noutbuklar</h3>
+                    <span>80+ mahsulot</span>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=300" alt="Kompyuterlar">
+                    <h3>Kompyuterlar</h3>
+                    <span>120+ mahsulot</span>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300" alt="Quloqchinlar">
+                    <h3>Audio</h3>
+                    <span>200+ mahsulot</span>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300" alt="Soatlar">
+                    <h3>Smart soatlar</h3>
+                    <span>60+ mahsulot</span>
+                </div>
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1560343090-f0409e92791a?w=300" alt="Aksessuarlar">
+                    <h3>Aksessuarlar</h3>
+                    <span>300+ mahsulot</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Mashhur Mahsulotlar</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterProducts('all')">Barchasi</button>
+                    <button class="filter-btn" onclick="filterProducts('samsung')">Samsung</button>
+                    <button class="filter-btn" onclick="filterProducts('apple')">Apple</button>
+                    <button class="filter-btn" onclick="filterProducts('xiaomi')">Xiaomi</button>
+                </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- Product 1 -->
+                <div class="product-card" data-category="xiaomi">
+                    <div class="product-badge new">Yangi</div>
+                    <div class="product-badge discount">-15%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400"
+                            alt="Redmi Note 13 Pro">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Redmi Note 13 Pro</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.8)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">2 990 648 so'm</span>
+                            <span class="old-price">3 520 000 so'm</span>
+                        </div>
+                        <p class="installment">351 000 so'm x 12 oy</p>
+                        <button class="add-to-cart" onclick="addToCart('Redmi Note 13 Pro', 2990648)">
+                            <i class="fas fa-cart-plus"></i> Savatga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-category="apple">
+                    <div class="product-badge hot">Hit</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400"
+                            alt="iPhone 15 Pro Max">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Apple iPhone 15 Pro Max</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(5.0)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">16 361 577 so'm</span>
+                        </div>
+                        <p class="installment">1 917 000 so'm x 12 oy</p>
+                        <button class="add-to-cart" onclick="addToCart('iPhone 15 Pro Max', 16361577)">
+                            <i class="fas fa-cart-plus"></i> Savatga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-category="samsung">
+                    <div class="product-badge new">Yangi</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400"
+                            alt="Samsung Galaxy A55">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Samsung Galaxy A55</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(4.5)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">4 089 000 so'm</span>
+                        </div>
+                        <p class="installment">479 000 so'm x 12 oy</p>
+                        <button class="add-to-cart" onclick="addToCart('Samsung Galaxy A55', 4089000)">
+                            <i class="fas fa-cart-plus"></i> Savatga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-category="xiaomi">
+                    <div class="product-badge discount">-20%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400"
+                            alt="Xiaomi Redmi Note 13">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Xiaomi Redmi Note 13</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.7)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">2 402 000 so'm</span>
+                            <span class="old-price">3 002 500 so'm</span>
+                        </div>
+                        <p class="installment">220 000 so'm x 12 oy</p>
+                        <button class="add-to-cart" onclick="addToCart('Xiaomi Redmi Note 13', 2402000)">
+                            <i class="fas fa-cart-plus"></i> Savatga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card" data-category="samsung">
+                    <div class="product-badge hot">Hit</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=400"
+                            alt="Samsung Galaxy S24 Ultra">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Samsung Galaxy S24 Ultra</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(5.0)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">11 929 973 so'm</span>
+                        </div>
+                        <p class="installment">1 398 000 so'm x 12 oy</p>
+                        <button class="add-to-cart" onclick="addToCart('Samsung Galaxy S24 Ultra', 11929973)">
+                            <i class="fas fa-cart-plus"></i> Savatga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card" data-category="apple">
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1510557880182-3d4d32df15a7?w=400" alt="MacBook Pro">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">MacBook Pro M3</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.9)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">28 500 000 so'm</span>
+                        </div>
+                        <p class="installment">2 375 000 so'm x 12 oy</p>
+                        <button class="add-to-cart" onclick="addToCart('MacBook Pro M3', 28500000)">
+                            <i class="fas fa-cart-plus"></i> Savatga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card" data-category="samsung">
+                    <div class="product-badge discount">-10%</div>
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400"
+                            alt="Samsung Laptop">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Samsung Galaxy Book3</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(4.3)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">8 999 000 so'm</span>
+                            <span class="old-price">9 999 000 so'm</span>
+                        </div>
+                        <p class="installment">749 917 so'm x 12 oy</p>
+                        <button class="add-to-cart" onclick="addToCart('Samsung Galaxy Book3', 8999000)">
+                            <i class="fas fa-cart-plus"></i> Savatga
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card" data-category="apple">
+                    <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400" alt="Apple Watch">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Apple Watch Series 9</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(4.8)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">5 200 000 so'm</span>
+                        </div>
+                        <p class="installment">433 333 so'm x 12 oy</p>
+                        <button class="add-to-cart" onclick="addToCart('Apple Watch Series 9', 5200000)">
+                            <i class="fas fa-cart-plus"></i> Savatga
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="load-more">
+                <button class="btn-secondary">
+                    <i class="fas fa-spinner"></i> Ko'proq yuklash
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Banners -->
+    <section class="promo-banners">
+        <div class="container">
+            <div class="promo-grid">
+                <div class="promo-banner" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="promo-content">
+                        <h3>Noutbuklar</h3>
+                        <p>20% gacha chegirma</p>
+                        <button class="btn-small">Ko'rish</button>
+                    </div>
+                </div>
+                <div class="promo-banner" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="promo-content">
+                        <h3>Maishiy texnika</h3>
+                        <p>Yangi kollektsiya</p>
+                        <button class="btn-small">Ko'rish</button>
+                    </div>
+                </div>
+                <div class="promo-banner" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="promo-content">
+                        <h3>Aksessuarlar</h3>
+                        <p>Arzon narxlarda</p>
+                        <button class="btn-small">Ko'rish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="special-offers" id="deals">
+        <div class="container">
+            <h2 class="section-title">Maxsus Takliflar</h2>
+            <div class="countdown-timer">
+                <div class="timer-box">
+                    <span id="days">02</span>
+                    <small>Kun</small>
+                </div>
+                <div class="timer-box">
+                    <span id="hours">14</span>
+                    <small>Soat</small>
+                </div>
+                <div class="timer-box">
+                    <span id="minutes">35</span>
+                    <small>Daqiqa</small>
+                </div>
+                <div class="timer-box">
+                    <span id="seconds">48</span>
+                    <small>Soniya</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>OLCHA haqida</h3>
+                    <p>O'zbekistondagi eng yirik elektronika internet do'koni. Sifatli mahsulotlar va arzon narxlar.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Kategoriyalar</h3>
+                    <ul>
+                        <li><a href="#">Smartfonlar</a></li>
+                        <li><a href="#">Noutbuklar</a></li>
+                        <li><a href="#">Maishiy texnika</a></li>
+                        <li><a href="#">Aksessuarlar</a></li>
+                        <li><a href="#">Audio texnika</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Foydali havolalar</h3>
+                    <ul>
+                        <li><a href="#">Biz haqimizda</a></li>
+                        <li><a href="#">Yetkazib berish</a></li>
+                        <li><a href="#">To'lov usullari</a></li>
+                        <li><a href="#">Kafolat</a></li>
+                        <li><a href="#">Aloqa</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Aloqa</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Toshkent sh, Chilonzor tumani</li>
+                        <li><i class="fas fa-phone"></i> +998 71 123 45 67</li>
+                        <li><i class="fas fa-envelope"></i> info@olcha.uz</li>
+                        <li><i class="fas fa-clock"></i> Dush-Yak: 9:00 - 21:00</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Olcha. Barcha huquqlar himoyalangan.</p>
+                <div class="payment-methods">
+                    <img src="https://via.placeholder.com/50x30/0000FF/FFFFFF?text=Visa" alt="Visa">
+                    <img src="https://via.placeholder.com/50x30/FF0000/FFFFFF?text=MC" alt="Mastercard">
+                    <img src="https://via.placeholder.com/50x30/FFD700/000000?text=Uzcard" alt="Uzcard">
+                    <img src="https://via.placeholder.com/50x30/008000/FFFFFF?text=Humo" alt="Humo">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Savatcha</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be added here dynamically -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Jami:</span>
+                <span id="cartTotal">0 so'm</span>
+            </div>
+            <button class="checkout-btn">
+                <i class="fas fa-credit-card"></i> Buyurtma berish
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
